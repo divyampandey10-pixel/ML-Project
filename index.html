@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Language Detection</h1>
+            <p>Paste any text to identify its language</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="textInput">Enter or paste text:</label>
+                <textarea 
+                    id="textInput" 
+                    placeholder="Type or paste text here in any language..."
+                    rows="8"
+                ></textarea>
+            </div>
+
+            <button id="detectBtn" class="detect-btn">
+                <span class="btn-text">Detect Language</span>
+                <span class="loader" style="display: none;"></span>
+            </button>
+
+            <div id="result" class="result hidden">
+                <div class="result-content">
+                    <h2>Detection Result</h2>
+                    <div class="result-details">
+                        <div class="result-item">
+                            <span class="label">Language:</span>
+                            <span id="languageName" class="value"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Code:</span>
+                            <span id="languageCode" class="value code"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Confidence:</span>
+                            <span id="confidence" class="confidence-badge"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Probability:</span>
+                            <span id="probability" class="value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <span class="error-icon">⚠️</span>
+                <span id="errorMessage"></span>
+            </div>
+
+            <div class="examples">
+                <h3>Try these examples:</h3>
+                <div class="example-buttons">
+                    <button class="example-btn" data-text="Hello, how are you today? I hope you're having a great day!">English</button>
+                    <button class="example-btn" data-text="Bonjour, comment allez-vous aujourd'hui? J'espère que vous passez une excellente journée!">French</button>
+                    <button class="example-btn" data-text="Hola, ¿cómo estás hoy? ¡Espero que estés teniendo un gran día!">Spanish</button>
+                    <button class="example-btn" data-text="こんにちは、今日はお元気ですか？素晴らしい一日をお過ごしください！">Japanese</button>
+                    <button class="example-btn" data-text="Привет, как дела сегодня? Надеюсь, у тебя отличный день!">Russian</button>
+                    <button class="example-btn" data-text="你好，你今天好吗？希望你有美好的一天！">Chinese</button>
+                    <button class="example-btn" data-text="مرحبا، كيف حالك اليوم؟ أتمنى أن يكون يومك رائعا!">Arabic</button>
+                    <button class="example-btn" data-text="Hallo, hoe gaat het vandaag met je? Ik hoop dat je een geweldige dag hebt!">Dutch</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
